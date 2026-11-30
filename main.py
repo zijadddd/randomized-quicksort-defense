@@ -1,65 +1,206 @@
-from fastapi import FastAPI, Body
-from typing import List
+import asyncio
+import json
+import multiprocessing as mp
+import time
+import tracemalloc
+from contextlib import suppress
+from multiprocessing.connection import Connection
 
-from algorithms import randomized_quick_sort
-from algorithms import quick_sort_random_lomuto
-from algorithms import quick_sort_random_hoare
-from algorithms import quick_sort_last_pivot
-from algorithms import quick_sort_median_of_three
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
+
+from algorithms import (
+  SortMetrics,
+  randomized_quick_sort,
+  quick_sort_random_lomuto,
+  quick_sort_random_hoare,
+  quick_sort_last_pivot,
+  quick_sort_median_of_three,
+)
 
 app = FastAPI()
 
+# Ogranicenja servera. MAX_BODY_BYTES je bitan i za chunked zahtjeve.
+MAX_BODY_BYTES = 64 * 1024
+MAX_ITEMS = 3000
+MAX_CONCURRENT_SORTS = 2
+SORT_TIMEOUT_SECONDS = 3.0
+MAX_WORKER_MEMORY_BYTES = 512 * 1024 * 1024 
+
+# Limit je po jednom Uvicorn worker procesu.
+_slots = asyncio.Semaphore(MAX_CONCURRENT_SORTS)
+_ctx = mp.get_context("spawn")
+
+ALGORITHMS = {
+  "randomized": ("Randomized Quick Sort (Simple)", randomized_quick_sort),
+  "lomuto": ("Randomized Quick Sort (Lomuto)", quick_sort_random_lomuto),
+  "hoare": ("Randomized Quick Sort (Hoare)", quick_sort_random_hoare),
+  "last": ("Quick Sort (Last Pivot)", quick_sort_last_pivot),
+  "median": ("Quick Sort (Median of Three)", quick_sort_median_of_three),
+}
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+  detail = exc.detail
+  if isinstance(detail, dict) and "type" in detail and "message" in detail:
+    error = detail
+  else:
+    error = {"type": "HTTPException", "message": str(detail)}
+  return JSONResponse(status_code=exc.status_code, content={"error": error})
+
+
+def _fail(status: int, exception_type: str, message: str):
+  raise HTTPException(status_code=status, detail={
+    "type": exception_type,
+    "message": message,
+  })
+
+
+async def _read_array(request: Request) -> list[int]:
+  # Streaming ogranicenje: odbacuje i zahtjeve bez Content-Length headera.
+  raw = bytearray()
+  async for chunk in request.stream():
+    if len(raw) + len(chunk) > MAX_BODY_BYTES:
+      _fail(413, "PayloadTooLarge", f"JSON body smije imati najvise {MAX_BODY_BYTES} bajtova.")
+    raw.extend(chunk)
+
+  try:
+    data = json.loads(raw)
+  except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    _fail(400, "InvalidJSON", f"Neispravan JSON: {exc}")
+
+  if not isinstance(data, list):
+    _fail(422, "ValidationError", "Body mora biti JSON niz cijelih brojeva.")
+  if len(data) > MAX_ITEMS:
+    _fail(413, "ArrayTooLarge", f"Niz smije imati najvise {MAX_ITEMS} elemenata.")
+  # bool je u Pythonu podtip int-a; ovdje ga namjerno odbijamo.
+  if any(type(x) is not int for x in data):
+    _fail(422, "ValidationError", "Svi elementi moraju biti cijeli brojevi (bez bool vrijednosti).")
+  return data
+
+
+def _limit_worker_memory():
+  # resource nije dostupna na Windowsu. RLIMIT_AS ogranicava virtualnu memoriju.
+  try:
+    import resource
+    resource.setrlimit(resource.RLIMIT_AS, (MAX_WORKER_MEMORY_BYTES, MAX_WORKER_MEMORY_BYTES))
+  except (ImportError, AttributeError, OSError, ValueError):
+    pass
+
+
+def _sort_worker(connection: Connection, key: str, array: list[int]):
+  try:
+    _limit_worker_memory()
+    _, algorithm = ALGORITHMS[key]
+    metrics = SortMetrics()
+
+    tracemalloc.start()
+    start = time.perf_counter()
+    try:
+      if key == "randomized":
+        result = algorithm(array, metrics)
+      else:
+        result = algorithm(array, 0, len(array) - 1, metrics)
+      elapsed_ms = (time.perf_counter() - start) * 1000
+      _, peak_bytes = tracemalloc.get_traced_memory()
+    finally:
+      tracemalloc.stop()
+
+    connection.send({
+      "ok": True,
+      "result": result,
+      "metrics": {
+        "execution_time_ms": round(elapsed_ms, 3),
+        **metrics.to_dict(),
+        "peak_memory_bytes": peak_bytes,
+      },
+    })
+  except BaseException as exc:
+    # Samo trazeni algoritamski poziv se izvrsava u izolovanom procesu.
+    with suppress(Exception):
+      connection.send({
+        "ok": False,
+        "error": {"type": type(exc).__name__, "message": str(exc) or repr(exc)},
+      })
+  finally:
+    connection.close()
+
+
+def _run_in_process(key: str, array: list[int]) -> dict:
+  parent, child = _ctx.Pipe(duplex=False)
+  process = _ctx.Process(target=_sort_worker, args=(child, key, array), daemon=True)
+  try:
+    process.start()
+    child.close()
+    # Ukupan timeout ukljucuje i pokretanje child procesa i import modula.
+    if not parent.poll(SORT_TIMEOUT_SECONDS):
+      if process.is_alive():
+        _fail(504, "SortTimeout", f"Sortiranje je prekoracilo limit od {SORT_TIMEOUT_SECONDS} s.")
+      _fail(500, "WorkerExited", f"Proces je zavrsio bez odgovora (exit code: {process.exitcode}).")
+
+    try:
+      payload = parent.recv()
+    except EOFError:
+      _fail(500, "WorkerExited", "Proces je prekinut bez slanja rezultata (moguce ogranicenje memorije).")
+    if not payload["ok"]:
+      error = payload["error"]
+      code = 422 if error["type"] == "RecursionError" else 500
+      _fail(code, error["type"], error["message"])
+    return payload
+  finally:
+    parent.close()
+    child.close()
+    if process.pid is not None:
+      if process.is_alive():
+        process.terminate()
+      process.join(timeout=0.5)
+      if process.is_alive():
+        process.kill()
+        process.join(timeout=0.5)
+      process.close()
+
+
+async def _sort(request: Request, key: str):
+  array = await _read_array(request)
+  # Brzo vrati 503 kad su sva mjesta zauzeta, umjesto cekanja u redu.
+  try:
+    await asyncio.wait_for(_slots.acquire(), timeout=0.01)
+  except asyncio.TimeoutError:
+    _fail(503, "ServerBusy", "Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.")
+
+  try:
+    payload = await asyncio.to_thread(_run_in_process, key, array)
+    return {
+      "algorithm": ALGORITHMS[key][0],
+      "input_size": len(array),
+      "result": payload["result"],
+      "metrics": payload["metrics"],
+    }
+  finally:
+    _slots.release()
+
 
 @app.post("/sort/randomized")
-def sort_with_randomized_quick_sort(request: List[int] = Body(...)):
-  sorted_array = randomized_quick_sort(request.copy())
-
-  return {
-    "algorithm": "Randomized Quick Sort (Simple)",
-    "input_size": len(request),
-    "result": sorted_array
-  }
+async def sort_with_randomized_quick_sort(request: Request):
+  return await _sort(request, "randomized")
 
 
 @app.post("/sort/randomized/lomuto")
-def sort_with_randomized_quick_sort_lomuto(request: List[int] = Body(...)):
-  sorted_array = quick_sort_random_lomuto(request.copy(), 0, len(request) - 1)
-
-  return {
-    "algorithm": "Randomized Quick Sort (Lomuto)",
-    "input_size": len(request),
-    "result": sorted_array
-  }
+async def sort_with_randomized_quick_sort_lomuto(request: Request):
+  return await _sort(request, "lomuto")
 
 
 @app.post("/sort/randomized/hoare")
-def sort_with_randomized_quick_sort_hoare(request: List[int] = Body(...)):
-  sorted_array = quick_sort_random_hoare(request.copy(), 0, len(request) - 1)
-
-  return {
-    "algorithm": "Randomized Quick Sort (Hoare)",
-    "input_size": len(request),
-    "result": sorted_array
-  }
+async def sort_with_randomized_quick_sort_hoare(request: Request):
+  return await _sort(request, "hoare")
 
 
 @app.post("/sort/last")
-def sort_with_quick_sort_last(request: List[int] = Body(...)):
-  sorted_array = quick_sort_last_pivot(request.copy(), 0, len(request) - 1)
-
-  return {
-    "algorithm": "Quick Sort (Last Pivot)",
-    "input_size": len(request),
-    "result": sorted_array
-  }
+async def sort_with_quick_sort_last(request: Request):
+  return await _sort(request, "last")
 
 
 @app.post("/sort/median-of-3")
-def sort_with_quick_sort_median_of_3(request: List[int] = Body(...)):
-  sorted_array = quick_sort_median_of_three(request.copy(), 0, len(request) - 1)
-
-  return {
-    "algorithm": "Quick Sort (Median of Three)",
-    "input_size": len(request),
-    "result": sorted_array
-  }
+async def sort_with_quick_sort_median_of_3(request: Request):
+  return await _sort(request, "median")
