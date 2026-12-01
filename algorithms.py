@@ -324,3 +324,75 @@ def introsort(
     introsort(array, pivot_index + 1, high, metrics, depth + 1, depth_limit)
 
   return array
+
+
+class _CountingInt:
+  # Omotac oko broja koji broji svako poredjenje koje napravi sorted().
+  # sorted() koristi samo operator <, pa je dovoljno brojati __lt__.
+  __slots__ = ("value", "metrics")
+
+  def __init__(self, value: int, metrics: SortMetrics) -> None:
+    self.value = value
+    self.metrics = metrics
+
+  def __lt__(self, other: "_CountingInt") -> bool:
+    self.metrics.comparisons += 1
+    return self.value < other.value
+
+
+# Referentni: ugradjeni sorted() (Timsort)
+def timsort_builtin(
+  array: list[int], low: int, high: int,
+  metrics: SortMetrics | None = None, depth: int = 1
+) -> list[int]:
+  metrics = metrics if metrics is not None else SortMetrics()
+  wrapped = sorted(_CountingInt(x, metrics) for x in array[low:high + 1])
+  array[low:high + 1] = [w.value for w in wrapped]
+  return array
+
+
+def _merge(array: list[int], low: int, mid: int, high: int,
+           metrics: SortMetrics) -> None:
+  left = array[low:mid + 1]
+  right = array[mid + 1:high + 1]
+  i = j = 0
+  k = low
+  while i < len(left) and j < len(right):
+    metrics.comparisons += 1
+    if left[i] <= right[j]:
+      array[k] = left[i]
+      i += 1
+    else:
+      array[k] = right[j]
+      j += 1
+    k += 1
+  # Najvise jedna od dvije liste ima preostale elemente.
+  array[k:high + 1] = left[i:] + right[j:]
+
+
+# Referentni: MergeSort (top-down, dodatna memorija O(n))
+def merge_sort(
+  array: list[int], low: int, high: int,
+  metrics: SortMetrics | None = None, depth: int = 1
+) -> list[int]:
+  metrics = metrics if metrics is not None else SortMetrics()
+  metrics.enter(depth)
+
+  if low < high:
+    mid = (low + high) // 2
+    merge_sort(array, low, mid, metrics, depth + 1)
+    merge_sort(array, mid + 1, high, metrics, depth + 1)
+    _merge(array, low, mid, high, metrics)
+
+  return array
+
+
+# Referentni: HeapSort (bez rekurzije, uvijek O(n log n))
+def heap_sort(
+  array: list[int], low: int, high: int,
+  metrics: SortMetrics | None = None, depth: int = 1
+) -> list[int]:
+  metrics = metrics if metrics is not None else SortMetrics()
+  if low < high:
+    _heap_sort_range(array, low, high, metrics)
+  return array

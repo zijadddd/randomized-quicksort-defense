@@ -19,6 +19,9 @@ from algorithms import (
   quick_sort_fixed_seed,
   quick_sort_three_way,
   introsort,
+  timsort_builtin,
+  merge_sort,
+  heap_sort,
 )
 
 app = FastAPI()
@@ -43,6 +46,16 @@ ALGORITHMS = {
   "fixed-seed": ("Randomized Quick Sort (Fixed Seed)", quick_sort_fixed_seed),
   "three-way": ("Randomized Quick Sort (3-Way Partition)", quick_sort_three_way),
   "introsort": ("Introsort", introsort),
+  "timsort": ("Built-in sorted() (Timsort)", timsort_builtin),
+  "merge": ("Merge Sort", merge_sort),
+  "heap": ("Heap Sort", heap_sort),
+}
+
+# Metrike koje za dati algoritam nemaju smisla vracaju se kao null.
+NOT_APPLICABLE_METRICS = {
+  "timsort": ("swaps", "partitions", "max_recursion_depth"),
+  "merge": ("swaps", "partitions"),
+  "heap": ("partitions", "max_recursion_depth"),
 }
 
 
@@ -113,12 +126,16 @@ def _sort_worker(connection: Connection, key: str, array: list[int]):
     finally:
       tracemalloc.stop()
 
+    metric_values = metrics.to_dict()
+    for name in NOT_APPLICABLE_METRICS.get(key, ()):
+      metric_values[name] = None
+
     connection.send({
       "ok": True,
       "result": result,
       "metrics": {
         "execution_time_ms": round(elapsed_ms, 3),
-        **metrics.to_dict(),
+        **metric_values,
         "peak_memory_bytes": peak_bytes,
       },
     })
@@ -225,3 +242,18 @@ async def sort_with_quick_sort_three_way(request: Request):
 @app.post("/sort/introsort")
 async def sort_with_introsort(request: Request):
   return await _sort(request, "introsort")
+
+
+@app.post("/sort/reference/timsort")
+async def sort_with_timsort(request: Request):
+  return await _sort(request, "timsort")
+
+
+@app.post("/sort/reference/merge")
+async def sort_with_merge_sort(request: Request):
+  return await _sort(request, "merge")
+
+
+@app.post("/sort/reference/heap")
+async def sort_with_heap_sort(request: Request):
+  return await _sort(request, "heap")
