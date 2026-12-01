@@ -16,6 +16,9 @@ from algorithms import (
   quick_sort_random_hoare,
   quick_sort_last_pivot,
   quick_sort_median_of_three,
+  quick_sort_fixed_seed,
+  quick_sort_three_way,
+  introsort,
 )
 
 app = FastAPI()
@@ -37,6 +40,9 @@ ALGORITHMS = {
   "hoare": ("Randomized Quick Sort (Hoare)", quick_sort_random_hoare),
   "last": ("Quick Sort (Last Pivot)", quick_sort_last_pivot),
   "median": ("Quick Sort (Median of Three)", quick_sort_median_of_three),
+  "fixed-seed": ("Randomized Quick Sort (Fixed Seed)", quick_sort_fixed_seed),
+  "three-way": ("Randomized Quick Sort (3-Way Partition)", quick_sort_three_way),
+  "introsort": ("Introsort", introsort),
 }
 
 
@@ -204,3 +210,18 @@ async def sort_with_quick_sort_last(request: Request):
 @app.post("/sort/median-of-3")
 async def sort_with_quick_sort_median_of_3(request: Request):
   return await _sort(request, "median")
+
+
+@app.post("/sort/randomized/fixed-seed")
+async def sort_with_quick_sort_fixed_seed(request: Request):
+  return await _sort(request, "fixed-seed")
+
+
+@app.post("/sort/randomized/three-way")
+async def sort_with_quick_sort_three_way(request: Request):
+  return await _sort(request, "three-way")
+
+
+@app.post("/sort/introsort")
+async def sort_with_introsort(request: Request):
+  return await _sort(request, "introsort")
