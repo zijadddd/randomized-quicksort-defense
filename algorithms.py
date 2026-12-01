@@ -195,3 +195,132 @@ def quick_sort_median_of_three(
     quick_sort_median_of_three(array, pivot_index + 1, high, metrics, depth + 1)
 
   return array
+
+
+FIXED_SEED = 42
+
+
+def _lomuto_partition(array: list[int], low: int, high: int,
+                      metrics: SortMetrics) -> int:
+  # Pivot mora vec biti na poziciji high.
+  pivot = array[high]
+  i = low - 1
+  for j in range(low, high):
+    metrics.comparisons += 1
+    if array[j] <= pivot:
+      i += 1
+      _swap(array, i, j, metrics)
+  _swap(array, i + 1, high, metrics)
+  return i + 1
+
+
+# QS-Random sa fiksnim seedom (namjerno predvidiv izbor pivota)
+def quick_sort_fixed_seed(
+  array: list[int], low: int, high: int,
+  metrics: SortMetrics | None = None, depth: int = 1,
+  rng: random.Random | None = None
+) -> list[int]:
+  metrics = metrics if metrics is not None else SortMetrics()
+  # Svaki poziv izvana krece od istog seeda, pa je redoslijed pivota uvijek isti.
+  rng = rng if rng is not None else random.Random(FIXED_SEED)
+  metrics.enter(depth)
+
+  if low < high:
+    metrics.partitions += 1
+    _swap(array, rng.randint(low, high), high, metrics)
+    pivot_index = _lomuto_partition(array, low, high, metrics)
+    quick_sort_fixed_seed(array, low, pivot_index - 1, metrics, depth + 1, rng)
+    quick_sort_fixed_seed(array, pivot_index + 1, high, metrics, depth + 1, rng)
+
+  return array
+
+
+# QS-Random s trostrukom podjelom (Dijkstra 3-way partition)
+def quick_sort_three_way(
+  array: list[int], low: int, high: int,
+  metrics: SortMetrics | None = None, depth: int = 1
+) -> list[int]:
+  metrics = metrics if metrics is not None else SortMetrics()
+  metrics.enter(depth)
+
+  if low < high:
+    metrics.partitions += 1
+    _swap(array, random.randint(low, high), low, metrics)
+    pivot = array[low]
+    # array[low..lt-1] < pivot, array[lt..i-1] == pivot, array[gt+1..high] > pivot
+    lt, i, gt = low, low + 1, high
+    while i <= gt:
+      metrics.comparisons += 1
+      if array[i] < pivot:
+        _swap(array, lt, i, metrics)
+        lt += 1
+        i += 1
+      else:
+        metrics.comparisons += 1
+        if array[i] > pivot:
+          _swap(array, i, gt, metrics)
+          gt -= 1
+        else:
+          i += 1
+
+    # Elementi jednaki pivotu (lt..gt) su na svom mjestu i ne idu u rekurziju.
+    quick_sort_three_way(array, low, lt - 1, metrics, depth + 1)
+    quick_sort_three_way(array, gt + 1, high, metrics, depth + 1)
+
+  return array
+
+
+def _sift_down(array: list[int], low: int, root: int, end: int,
+               metrics: SortMetrics) -> None:
+  # Hrpa (max-heap) zauzima array[low..end]; djeca od root su na 2k+1 i 2k+2 relativno od low.
+  while True:
+    child = low + 2 * (root - low) + 1
+    if child > end:
+      return
+    if child + 1 <= end:
+      metrics.comparisons += 1
+      if array[child] < array[child + 1]:
+        child += 1
+    metrics.comparisons += 1
+    if array[root] < array[child]:
+      _swap(array, root, child, metrics)
+      root = child
+    else:
+      return
+
+
+def _heap_sort_range(array: list[int], low: int, high: int,
+                     metrics: SortMetrics) -> None:
+  size = high - low + 1
+  for start in range(low + size // 2 - 1, low - 1, -1):
+    _sift_down(array, low, start, high, metrics)
+  for end in range(high, low, -1):
+    _swap(array, low, end, metrics)
+    _sift_down(array, low, low, end - 1, metrics)
+
+
+# Introsort (Musser 1997): QuickSort, a kad dubina predje 2*log2(n), HeapSort
+def introsort(
+  array: list[int], low: int, high: int,
+  metrics: SortMetrics | None = None, depth: int = 1,
+  depth_limit: int | None = None
+) -> list[int]:
+  metrics = metrics if metrics is not None else SortMetrics()
+  if depth_limit is None:
+    size = high - low + 1
+    depth_limit = 2 * max(size, 1).bit_length() - 2  # 2 * floor(log2(n))
+  metrics.enter(depth)
+
+  if low < high:
+    if depth > depth_limit:
+      _heap_sort_range(array, low, high, metrics)
+      return array
+
+    metrics.partitions += 1
+    mid = (low + high) // 2
+    _swap(array, _median_of_three_index(array, low, mid, high, metrics), high, metrics)
+    pivot_index = _lomuto_partition(array, low, high, metrics)
+    introsort(array, low, pivot_index - 1, metrics, depth + 1, depth_limit)
+    introsort(array, pivot_index + 1, high, metrics, depth + 1, depth_limit)
+
+  return array
