@@ -35,7 +35,7 @@ MAX_ITEMS = 3000
 MAX_CONCURRENT_SORTS = 2
 SORT_TIMEOUT_SECONDS = 3.0
 MAX_WORKER_MEMORY_BYTES = 512 * 1024 * 1024 
-# Objekti su veci od brojeva (3000 korisnika ~ 250 KB), pa imaju vlastiti limit.
+# Objekti su veci od brojeva (3000 objekata ~ 150–250 KB), pa imaju vlastiti limit.
 MAX_OBJECT_BODY_BYTES = 1024 * 1024
 MAX_KEY_LENGTH = 100
 
@@ -322,7 +322,7 @@ async def sort_with_heap_sort(request: Request):
 
 
 # ---------------------------------------------------------------- nizovi objekata
-# POST /sort/objects/{algoritam}?key=korisnik&collation=bs
+# POST /sort/objects/{algoritam}?key=naziv&collation=bs
 # Body: niz JSON objekata koji imaju polje `key` (tekst ili cijeli broj), ili niz tekstova.
 # algoritam: randomized, lomuto, hoare, last, median, fixed-seed, three-way, introsort,
 #            timsort, merge, heap

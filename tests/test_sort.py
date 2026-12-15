@@ -105,3 +105,14 @@ def test_sorted_input_is_sorted_in_its_collation(collation):
   records = object_generators(collation)["sorted"][0](300, random.Random(5))
   keys = [r[KLJUC] for r in records]
   assert keys == reference_sort(records, KLJUC, collation)
+
+
+def test_real_dataset():
+  # stvarni skup: vise od 9000 razlicitih naziva, mijesaju se tekst, cifre i znakovi
+  from dataset import load
+  names = [r["naziv"] for r in load()]
+  assert len(names) == len(set(names)) > 9000
+  assert any(c.isdigit() for n in names for c in n)
+  assert any(not c.isalnum() for n in names for c in n)
+  records = object_generators("unicode", "real")["random"][0](500, random.Random(1))
+  assert all(r[KLJUC] in set(names) for r in records)

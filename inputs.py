@@ -12,7 +12,7 @@ import threading
 from typing import Callable
 
 from algorithms import SortMetrics, quick_sort_median_of_three, quick_sort_fixed_seed
-from records import COLLATIONS, distinct_usernames, make_records
+from records import COLLATIONS, distinct_usernames, make_real_records, make_records, real_keys
 
 
 def random_array(n: int, rng: random.Random) -> list[int]:
@@ -160,40 +160,52 @@ GENERATORS: dict[str, tuple[Callable[[int, random.Random], list[int]], bool]] = 
 
 # ---------------------------------------------------------------- nizovi objekata
 #
-# Svaki brojni generator iznad se pretvara u niz objekata ("korisnika") s
-# tekstualnim kljucem: i-ta najmanja vrijednost dobija i-to najmanje korisnicko
-# ime. Relativni poredak i jednakosti ostaju isti, pa je napadacki niz brojeva
-# i dalje napadacki kad se pretvori u objekte (algoritam vidi isti redoslijed
-# poredjenja). Kljucevi sadrze slova s dijakriticima, velika i mala slova,
-# cifre i simbole.
+# Svaki brojni generator iznad se pretvara u niz objekata s tekstualnim
+# kljucem: i-ta najmanja vrijednost dobija i-ti najmanji naziv iz stvarnog skupa
+# (data/realni_skup.csv; tekst, cifre i znakovi). Relativni poredak i jednakosti
+# ostaju isti, pa je napadacki niz brojeva i dalje napadacki kad se pretvori u
+# objekte (algoritam vidi isti redoslijed poredjenja).
 
-def _as_records(generator: Callable[[int, random.Random], list[int]],
-                collation: str = "unicode") -> Callable[[int, random.Random], list[dict]]:
+def _keys(source: str, n: int, rng: random.Random) -> list[str]:
+  # source = "real" (stvarni nazivi iz data/realni_skup.csv) ili "synthetic" (generisana korisnicka imena)
+  return real_keys(n, rng) if source == "real" else distinct_usernames(n, rng)
+
+
+def _records(source: str, keys: list[str], rng: random.Random) -> list[dict]:
+  return make_real_records(keys) if source == "real" else make_records(keys, rng)
+
+
+def _as_records(generator: Callable[[int, random.Random], list[int]], collation: str = "unicode",
+                source: str = "real") -> Callable[[int, random.Random], list[dict]]:
   def make(n: int, rng: random.Random) -> list[dict]:
     values = generator(n, rng)
     distinct = sorted(set(values))
     key_rng = random.Random(rng.random())
-    pool = sorted(distinct_usernames(len(distinct), key_rng), key=COLLATIONS[collation])
-    username_of = {v: pool[i] for i, v in enumerate(distinct)}
-    return make_records([username_of[v] for v in values], key_rng)
+    pool = sorted(_keys(source, len(distinct), key_rng), key=COLLATIONS[collation])
+    key_of = {v: pool[i] for i, v in enumerate(distinct)}
+    return _records(source, [key_of[v] for v in values], key_rng)
   return make
 
 
-def few_unique_records(n: int, rng: random.Random) -> list[dict]:
-  # Mnogo duplikata: samo 15 razlicitih kljuceva (kao sortiranje po gradu ili ulozi).
-  pool = distinct_usernames(15, rng)
-  return make_records([rng.choice(pool) for _ in range(n)], rng)
+def _few_unique(source: str) -> Callable[[int, random.Random], list[dict]]:
+  # Mnogo duplikata: samo 15 razlicitih kljuceva (kao sortiranje po kategoriji ili gradu).
+  def make(n: int, rng: random.Random) -> list[dict]:
+    pool = _keys(source, 15, rng)
+    return _records(source, [rng.choice(pool) for _ in range(n)], rng)
+  return make
 
 
-def object_generators(collation: str = "unicode") -> dict[str, tuple[Callable[[int, random.Random], list[dict]], bool]]:
-  """Generatori nizova objekata za dati poredak kljuca.
+def object_generators(collation: str = "unicode",
+                      source: str = "real") -> dict[str, tuple[Callable[[int, random.Random], list[dict]], bool]]:
+  """Generatori nizova objekata za dati poredak kljuca i izvor kljuceva.
 
   Napadacki niz mora biti napravljen za poredak koji server koristi: niz koji je
   sortiran po Unicode poretku nije sortiran po bosanskoj abecedi (i obrnuto).
+  source = "real": stvarni nazivi (dataset.py); "synthetic": generisana korisnicka imena.
   """
-  generators = {name: (_as_records(generator, collation), attack)
+  generators = {name: (_as_records(generator, collation, source), attack)
                 for name, (generator, attack) in GENERATORS.items()}
-  generators["few-unique"] = (few_unique_records, True)
+  generators["few-unique"] = (_few_unique(source), True)
   return generators
 
 

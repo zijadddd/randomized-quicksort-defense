@@ -96,7 +96,7 @@ def measure(name: str, array: list, repeats: int, check) -> dict:
 # ---------------------------------------------------------------- E1: rast s n
 
 def experiment_growth(sizes: list[int], repeats: int, time_cap_ms: float) -> list[dict]:
-  # Nizovi objekata (korisnika) sortirani po korisnickom imenu, Unicode poredak.
+  # Nizovi objekata iz stvarnog skupa (data/realni_skup.csv) sortirani po nazivu, Unicode poredak.
   inputs = ["random", "sorted", "equal", "mcilroy-median3", "known-seed"]
   generators = object_generators("unicode")
   rows = []
@@ -324,7 +324,7 @@ def main() -> None:
   rows = experiment_n3000(n2, repeats)
   write_csv(OUT / "n3000.csv", rows)
   plot_heatmap(rows, "objekti-unicode", "fig2_poredjenja_objekti.png",
-               f"Broj poređenja / 1,39 n log₂ n — niz objekata (ključ: korisničko ime), n = {n2}")
+               f"Broj poređenja / 1,39 n log₂ n — niz objekata iz stvarnog skupa (ključ: naziv), n = {n2}")
   plot_heatmap(rows, "brojevi", "fig3_poredjenja_brojevi.png",
                f"Broj poređenja / 1,39 n log₂ n — niz cijelih brojeva (poređenje), n = {n2}")
   plot_depth(rows)

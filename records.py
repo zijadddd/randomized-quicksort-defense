@@ -122,12 +122,13 @@ def reference_sort(objects: list, key: str | None, collation: str = "unicode") -
 
 # ---------------------------------------------------------------- generatori objekata
 #
-# Svaki objekat je "korisnik" kakvog bi API mogao sortirati, npr.:
-#   {"id": 17, "korisnik": "Ž@kić_77", "ime": "Đula Hodžić", "grad": "Bihać"}
-# Sortira se po polju "korisnik" (KLJUC), koje sadrzi slova (i č, ć, dž, đ, š, ž),
-# velika i mala slova, cifre i simbole.
+# Glavni skup podataka je stvarni (dataset.py, data/realni_skup.csv): nazivi rijeci,
+# imena, programa, lokalizacija i biblioteka, npr. {"id": 3, "naziv": "c++filt",
+# "kategorija": "program"}. Sortira se po polju "naziv" (KLJUC).
+# Pomocni, generisani skup su korisnicka imena sa slovima č, ć, dž, đ, š, ž,
+# ciframa i simbolima, npr. {"id": 17, "naziv": "Ž@kić_77", "ime": "Đula Hodžić", "grad": "Bihać"}.
 
-KLJUC = "korisnik"
+KLJUC = "naziv"
 IMENA = ["Alma", "Zijad", "Faruk", "Đula", "Ćamil", "Šejla", "Žana", "Čedo", "Džana", "Ljubica",
          "Njegoš", "Emina", "Lejla", "Mirza", "Selma", "Adnan", "Dino", "Amra", "Haris", "Iva"]
 PREZIMENA = ["Hodžić", "Begić", "Šabić", "Čolić", "Ćatić", "Đurić", "Žunić", "Ljubović", "Njemčević",
@@ -171,6 +172,21 @@ def make_records(usernames: list[str], rng: random.Random) -> list[dict]:
     return [{"id": i, KLJUC: u,
              "ime": f"{rng.choice(IMENA)} {rng.choice(PREZIMENA)}",
              "grad": rng.choice(GRADOVI)} for i, u in enumerate(usernames)]
+
+
+def real_keys(n: int, rng: random.Random) -> list[str]:
+    """n razlicitih stvarnih naziva iz data/realni_skup.csv (slucajan uzorak)."""
+    from dataset import load
+    names = [r["naziv"] for r in load()]
+    if n > len(names):
+        raise ValueError(f"Skup ima samo {len(names)} razlicitih naziva.")
+    return rng.sample(names, n)
+
+
+def make_real_records(keys: list[str]) -> list[dict]:
+    from dataset import load
+    category = {r["naziv"]: r["kategorija"] for r in load()}
+    return [{"id": i, KLJUC: k, "kategorija": category.get(k, "")} for i, k in enumerate(keys)]
 
 
 def ranks_to_records(ranks: list[int], rng: random.Random, collation: str = "unicode") -> list[dict]:

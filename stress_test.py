@@ -2,7 +2,7 @@
 
 Pokretanje (server mora raditi u drugom terminalu):
   python -m uvicorn main:app
-  python stress_test.py                                  # nizovi objekata (korisnika), tekstualni kljuc
+  python stress_test.py                                  # nizovi objekata iz stvarnog skupa (kljuc: naziv)
   python stress_test.py --requests 1 --skip-flood        # brza provjera
   python stress_test.py --collation bs                   # kljuc po bosanskoj abecedi
   python stress_test.py --data numbers                   # nizovi cijelih brojeva (poredjenje)
@@ -33,7 +33,7 @@ from pathlib import Path
 import httpx
 
 from inputs import GENERATORS, object_generators
-from records import KLJUC, make_records, distinct_usernames, reference_sort
+from records import KLJUC, make_real_records, real_keys, reference_sort
 
 # (kljuc, putanja, grupa). Grupa odvaja rekurzivne algoritme od nerekurzivnih.
 ENDPOINTS = [
@@ -186,7 +186,7 @@ async def phase_flood(client, endpoints, arrays, measure_records, flood_seconds,
   if data_kind == "numbers":
     normal_array = [rng.randint(0, 1000) for _ in range(NORMAL_CLIENT_SIZE)]
   else:
-    normal_array = make_records(distinct_usernames(NORMAL_CLIENT_SIZE, rng), rng)
+    normal_array = make_real_records(real_keys(NORMAL_CLIENT_SIZE, rng))
   for key, path, _ in endpoints:
     attack_input = worst_input(measure_records, key)
     attack_array = arrays[attack_input]
@@ -398,7 +398,7 @@ def build_report(args, endpoints, input_names, records, summary, findings, alive
     f"zagusenje: {0 if args.skip_flood else args.flood_seconds} s po endpointu, {args.attackers} napadaca, "
     f"pauza {args.attack_interval} s",
     f"- Seed za slucajne nizove: {args.seed}",
-    f"- Podaci: {'brojevi' if args.data == 'numbers' else f'objekti (kljuc: {KLJUC}, poredak: {args.collation})'}",
+    f"- Podaci: {'brojevi' if args.data == 'numbers' else f'objekti (kljuc: {KLJUC}, izvor: {args.keys}, poredak: {args.collation})'}",
     f"- Server ziv nakon testa: {'DA' if alive else 'NE'}",
     "",
     "Server ms je vrijeme samog sortiranja (`execution_time_ms`); klijent ms ukljucuje mrezu,",
@@ -476,7 +476,7 @@ async def main_async(args) -> int:
       return 1
 
     print(f"Generisem nizove (n = {args.size}, podaci: {args.data})...")
-    generators = GENERATORS if args.data == "numbers" else object_generators(args.collation)
+    generators = GENERATORS if args.data == "numbers" else object_generators(args.collation, args.keys)
     arrays = {}
     for name, (generator, _) in generators.items():
       start = time.perf_counter()
@@ -548,6 +548,8 @@ def parse_args() -> argparse.Namespace:
   parser.add_argument("--out", default="reports", help="folder za izvjestaje")
   parser.add_argument("--data", choices=["objects", "numbers"], default="objects",
                       help="niz objekata s tekstualnim kljucem (podrazumijevano) ili niz brojeva")
+  parser.add_argument("--keys", choices=["real", "synthetic"], default="real",
+                      help="stvarni nazivi iz data/realni_skup.csv ili generisana korisnicka imena")
   parser.add_argument("--collation", choices=["unicode", "bs"], default="unicode",
                       help="poredak tekstualnog kljuca za --data objects")
   return parser.parse_args()
