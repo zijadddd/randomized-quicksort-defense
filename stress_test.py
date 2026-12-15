@@ -2,8 +2,10 @@
 
 Pokretanje (server mora raditi u drugom terminalu):
   python -m uvicorn main:app
-  python stress_test.py
+  python stress_test.py                                  # nizovi objekata (korisnika), tekstualni kljuc
   python stress_test.py --requests 1 --skip-flood        # brza provjera
+  python stress_test.py --collation bs                   # kljuc po bosanskoj abecedi
+  python stress_test.py --data numbers                   # nizovi cijelih brojeva (poredjenje)
 
 Faze:
   1. mjerenje   - svaki endpoint x svaki niz, X zahtjeva jedan po jedan
@@ -13,6 +15,8 @@ Faze:
 Rezultati: reports/<datum-vrijeme>/report.md, results.csv, summary.json
 Napad se izvodi iskljucivo na vlastitom serveru (localhost).
 """
+from __future__ import annotations
+
 import argparse
 import asyncio
 import csv
@@ -28,7 +32,8 @@ from pathlib import Path
 
 import httpx
 
-from inputs import GENERATORS
+from inputs import GENERATORS, object_generators
+from records import KLJUC, make_records, distinct_usernames, reference_sort
 
 # (kljuc, putanja, grupa). Grupa odvaja rekurzivne algoritme od nerekurzivnih.
 ENDPOINTS = [
@@ -47,6 +52,32 @@ ENDPOINTS = [
 REFERENCE_KEYS = ["timsort", "merge", "heap"]
 METRIC_NAMES = ["comparisons", "swaps", "partitions", "max_recursion_depth", "peak_memory_bytes"]
 NORMAL_CLIENT_SIZE = 100
+# Ime algoritma u putanji /sort/objects/<ime> za svaki endpoint iznad.
+OBJECT_ALGORITHM = {
+  "randomized": "randomized", "lomuto": "lomuto", "hoare": "hoare", "last": "last",
+  "median-of-3": "median", "fixed-seed": "fixed-seed", "three-way": "three-way",
+  "introsort": "introsort", "merge": "merge", "timsort": "timsort", "heap": "heap",
+}
+
+
+def endpoints_for(data: str, collation: str) -> list[tuple[str, str, str]]:
+  if data == "numbers":
+    return ENDPOINTS
+  return [(key, f"/sort/objects/{OBJECT_ALGORITHM[key]}?key={KLJUC}&collation={collation}", group)
+          for key, _, group in ENDPOINTS]
+
+
+def expected_order(array: list, data: str, collation: str) -> list:
+  # Ocekivani rezultat: za brojeve sortiran niz, za objekte sortiran niz kljuceva.
+  if data == "numbers":
+    return sorted(array)
+  return reference_sort(array, KLJUC, collation)
+
+
+def result_order(result: list, data: str) -> list:
+  if data == "numbers":
+    return result
+  return [o.get(KLJUC) if isinstance(o, dict) else o for o in result]
 
 
 @dataclass
@@ -70,8 +101,12 @@ class Record:
 
 
 async def send(client: httpx.AsyncClient, phase: str, endpoint: str, path: str,
-               input_name: str, array: list | None, raw_body: bytes | None = None) -> Record:
-  """Salje jedan zahtjev. Nikad ne baca izuzetak; svaka greska postaje Record."""
+               input_name: str, array: list | None, raw_body: bytes | None = None,
+               expected: list | None = None, data_kind: str = "numbers") -> Record:
+  """Salje jedan zahtjev. Nikad ne baca izuzetak; svaka greska postaje Record.
+
+  expected = ocekivani poredak (sortiran niz ili sortirani kljucevi objekata).
+  """
   body = raw_body if raw_body is not None else json.dumps(array).encode()
   n = len(array) if isinstance(array, list) else 0
   record = Record(phase=phase, endpoint=endpoint, input=input_name, n=n)
@@ -92,7 +127,10 @@ async def send(client: httpx.AsyncClient, phase: str, endpoint: str, path: str,
       for name in METRIC_NAMES:
         setattr(record, name, metrics.get(name))
       if isinstance(array, list):
-        record.correct = data.get("result") == sorted(array)
+        if expected is not None:
+          record.correct = result_order(data.get("result") or [], data_kind) == expected
+        elif all(isinstance(x, int) for x in array):
+          record.correct = data.get("result") == sorted(array)
     else:
       error = data.get("error") if isinstance(data, dict) else None
       if isinstance(error, dict):
@@ -115,14 +153,17 @@ async def send(client: httpx.AsyncClient, phase: str, endpoint: str, path: str,
 
 # ---------------------------------------------------------------- faze
 
-async def phase_measure(client, endpoints, arrays, repeats) -> list[Record]:
+async def phase_measure(client, endpoints, arrays, repeats, expected=None,
+                        data_kind="numbers") -> list[Record]:
   records = []
   total = len(endpoints) * len(arrays)
   done = 0
+  expected = expected or {}
   for key, path, _ in endpoints:
     for input_name, array in arrays.items():
       for _ in range(repeats):
-        records.append(await send(client, "measure", key, path, input_name, array))
+        records.append(await send(client, "measure", key, path, input_name, array,
+                                  expected=expected.get(input_name), data_kind=data_kind))
       done += 1
       last = records[-1]
       status = "ok" if last.ok else last.error_type
@@ -140,9 +181,12 @@ def worst_input(records: list[Record], endpoint: str) -> str:
 
 
 async def phase_flood(client, endpoints, arrays, measure_records, flood_seconds,
-                      attackers, attack_interval, rng) -> list[Record]:
+                      attackers, attack_interval, rng, data_kind="numbers") -> list[Record]:
   records = []
-  normal_array = [rng.randint(0, 1000) for _ in range(NORMAL_CLIENT_SIZE)]
+  if data_kind == "numbers":
+    normal_array = [rng.randint(0, 1000) for _ in range(NORMAL_CLIENT_SIZE)]
+  else:
+    normal_array = make_records(distinct_usernames(NORMAL_CLIENT_SIZE, rng), rng)
   for key, path, _ in endpoints:
     attack_input = worst_input(measure_records, key)
     attack_array = arrays[attack_input]
@@ -354,6 +398,7 @@ def build_report(args, endpoints, input_names, records, summary, findings, alive
     f"zagusenje: {0 if args.skip_flood else args.flood_seconds} s po endpointu, {args.attackers} napadaca, "
     f"pauza {args.attack_interval} s",
     f"- Seed za slucajne nizove: {args.seed}",
+    f"- Podaci: {'brojevi' if args.data == 'numbers' else f'objekti (kljuc: {KLJUC}, poredak: {args.collation})'}",
     f"- Server ziv nakon testa: {'DA' if alive else 'NE'}",
     "",
     "Server ms je vrijeme samog sortiranja (`execution_time_ms`); klijent ms ukljucuje mrezu,",
@@ -416,7 +461,7 @@ def build_report(args, endpoints, input_names, records, summary, findings, alive
 
 async def main_async(args) -> int:
   rng = random.Random(args.seed)
-  endpoints = [e for e in ENDPOINTS if not args.only or e[0] in args.only]
+  endpoints = [e for e in endpoints_for(args.data, args.collation) if not args.only or e[0] in args.only]
   if not endpoints:
     print(f"Nijedan endpoint ne odgovara --only. Dostupni: {', '.join(e[0] for e in ENDPOINTS)}")
     return 2
@@ -430,23 +475,26 @@ async def main_async(args) -> int:
       print("Pokreni ga u drugom terminalu:  python -m uvicorn main:app")
       return 1
 
-    print(f"Generisem nizove (n = {args.size})...")
+    print(f"Generisem nizove (n = {args.size}, podaci: {args.data})...")
+    generators = GENERATORS if args.data == "numbers" else object_generators(args.collation)
     arrays = {}
-    for name, (generator, _) in GENERATORS.items():
+    for name, (generator, _) in generators.items():
       start = time.perf_counter()
       arrays[name] = generator(args.size, random.Random(args.seed))
       print(f"  {name:16} {time.perf_counter() - start:.1f} s")
     input_names = list(arrays)
+    expected = {name: expected_order(array, args.data, args.collation) for name, array in arrays.items()}
 
     print(f"\n[1/3] Mjerenje: {len(endpoints)} endpointa x {len(arrays)} nizova x {args.requests} zahtjeva")
-    records = await phase_measure(client, endpoints, arrays, args.requests)
+    records = await phase_measure(client, endpoints, arrays, args.requests, expected, args.data)
     measure_records = list(records)
 
     if not args.skip_flood:
       print(f"\n[2/3] Zagusenje: {args.flood_seconds} s po endpointu, {args.attackers} napadaca, "
             f"pauza {args.attack_interval} s")
       records += await phase_flood(client, endpoints, arrays, measure_records,
-                                   args.flood_seconds, args.attackers, args.attack_interval, rng)
+                                   args.flood_seconds, args.attackers, args.attack_interval, rng,
+                                   args.data)
     else:
       print("\n[2/3] Zagusenje preskoceno (--skip-flood)")
 
@@ -498,6 +546,10 @@ def parse_args() -> argparse.Namespace:
   parser.add_argument("--timeout", type=float, default=30.0, help="timeout jednog zahtjeva na klijentu (s)")
   parser.add_argument("--seed", type=int, default=2026, help="seed za slucajne nizove (ponovljivost)")
   parser.add_argument("--out", default="reports", help="folder za izvjestaje")
+  parser.add_argument("--data", choices=["objects", "numbers"], default="objects",
+                      help="niz objekata s tekstualnim kljucem (podrazumijevano) ili niz brojeva")
+  parser.add_argument("--collation", choices=["unicode", "bs"], default="unicode",
+                      help="poredak tekstualnog kljuca za --data objects")
   return parser.parse_args()
 
 

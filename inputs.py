@@ -4,12 +4,15 @@ Normalni nizovi (slucajan, skoro sortiran) daju osnovnu liniju, a napadacki
 (sortiran, isti brojevi, McIlroy, poznati seed) su napravljeni da obore
 odredjene varijante QuickSorta.
 """
+from __future__ import annotations
+
 import random
 import sys
 import threading
 from typing import Callable
 
 from algorithms import SortMetrics, quick_sort_median_of_three, quick_sort_fixed_seed
+from records import COLLATIONS, distinct_usernames, make_records
 
 
 def random_array(n: int, rng: random.Random) -> list[int]:
@@ -153,3 +156,45 @@ GENERATORS: dict[str, tuple[Callable[[int, random.Random], list[int]], bool]] = 
   "mcilroy-median3": (mcilroy_median_of_three, True),
   "known-seed": (known_seed_attack, True),
 }
+
+
+# ---------------------------------------------------------------- nizovi objekata
+#
+# Svaki brojni generator iznad se pretvara u niz objekata ("korisnika") s
+# tekstualnim kljucem: i-ta najmanja vrijednost dobija i-to najmanje korisnicko
+# ime. Relativni poredak i jednakosti ostaju isti, pa je napadacki niz brojeva
+# i dalje napadacki kad se pretvori u objekte (algoritam vidi isti redoslijed
+# poredjenja). Kljucevi sadrze slova s dijakriticima, velika i mala slova,
+# cifre i simbole.
+
+def _as_records(generator: Callable[[int, random.Random], list[int]],
+                collation: str = "unicode") -> Callable[[int, random.Random], list[dict]]:
+  def make(n: int, rng: random.Random) -> list[dict]:
+    values = generator(n, rng)
+    distinct = sorted(set(values))
+    key_rng = random.Random(rng.random())
+    pool = sorted(distinct_usernames(len(distinct), key_rng), key=COLLATIONS[collation])
+    username_of = {v: pool[i] for i, v in enumerate(distinct)}
+    return make_records([username_of[v] for v in values], key_rng)
+  return make
+
+
+def few_unique_records(n: int, rng: random.Random) -> list[dict]:
+  # Mnogo duplikata: samo 15 razlicitih kljuceva (kao sortiranje po gradu ili ulozi).
+  pool = distinct_usernames(15, rng)
+  return make_records([rng.choice(pool) for _ in range(n)], rng)
+
+
+def object_generators(collation: str = "unicode") -> dict[str, tuple[Callable[[int, random.Random], list[dict]], bool]]:
+  """Generatori nizova objekata za dati poredak kljuca.
+
+  Napadacki niz mora biti napravljen za poredak koji server koristi: niz koji je
+  sortiran po Unicode poretku nije sortiran po bosanskoj abecedi (i obrnuto).
+  """
+  generators = {name: (_as_records(generator, collation), attack)
+                for name, (generator, attack) in GENERATORS.items()}
+  generators["few-unique"] = (few_unique_records, True)
+  return generators
+
+
+OBJECT_GENERATORS = object_generators("unicode")
