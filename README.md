@@ -30,7 +30,7 @@ kao poređenje.
 
 ## Pokretanje
 
-Potreban je Python 3.10 ili noviji (kod radi i na Pythonu 3.9 uz starije verzije paketa iz requirements.txt).
+Potreban je Python 3.9 ili noviji. Mjerenja su rađena na macOS 26.7.3 s Pythonom 3.9.6 i verzijama paketa iz `requirements.txt`.
 
 ```bash
 python -m venv venv
@@ -95,5 +95,6 @@ serveru (localhost).
 | `inputs.py` | generatori nizova brojeva i objekata, McIlroyev adversary |
 | `main.py` | FastAPI server |
 | `stress_test.py` | napad na server i izvještaj (`reports/`) |
+| `results/server/` | sačuvana mjerenja servera iz izvještaja (MD, CSV, JSON) |
 | `experiments.py` | eksperimenti bez servera i grafovi (`results/`) |
 | `tests/test_sort.py` | testovi ispravnosti (pytest) |
