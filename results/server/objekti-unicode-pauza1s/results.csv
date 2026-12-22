@@ -1,0 +1,580 @@
+phase,endpoint,input,n,status,ok,correct,client_ms,server_ms,comparisons,swaps,partitions,max_recursion_depth,peak_memory_bytes,error_type,error_message
+measure,randomized,random,3000,200,True,True,281.5667920000005,32.714,40088,0,1990,26,430136,,
+measure,randomized,nearly-sorted,3000,200,True,True,277.6690410000002,33.324,40480,0,2008,28,400965,,
+measure,randomized,sorted,3000,200,True,True,277.8444999999996,32.052,38594,0,2006,25,418177,,
+measure,randomized,reversed,3000,200,True,True,280.56324999999924,33.743,42688,0,1981,28,498993,,
+measure,randomized,equal,3000,504,False,,3040.656208000001,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,randomized,organ-pipe,3000,200,True,True,273.61774999999966,30.346,38345,0,1750,28,402733,,
+measure,randomized,mcilroy-median3,3000,200,True,True,278.2049999999998,32.767,39827,0,1986,28,420325,,
+measure,randomized,known-seed,3000,200,True,True,277.2719170000002,32.755,39982,0,2006,27,399441,,
+measure,randomized,few-unique,3000,200,True,True,575.8363339999999,331.915,316978,0,2985,242,1013309,,
+measure,lomuto,random,3000,200,True,True,295.4202499999994,51.351,39284,18888,1987,26,214822,,
+measure,lomuto,nearly-sorted,3000,200,True,True,292.5407080000007,47.143,38023,9678,2001,29,216358,,
+measure,lomuto,sorted,3000,200,True,True,290.90870799999993,46.136,38895,2974,2017,24,213798,,
+measure,lomuto,reversed,3000,200,True,True,295.93045800000084,51.617,39176,18904,1995,26,214822,,
+measure,lomuto,equal,3000,504,False,,3039.4592500000003,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,lomuto,organ-pipe,3000,200,True,True,303.26012499999956,59.004,47422,19128,1744,31,217382,,
+measure,lomuto,mcilroy-median3,3000,200,True,True,291.2838749999995,48.417,37210,17735,1998,24,213798,,
+measure,lomuto,known-seed,3000,200,True,True,295.1796249999994,49.697,37159,17804,1986,23,213286,,
+measure,lomuto,few-unique,3000,200,True,True,886.7550000000008,642.256,311798,9083,2985,242,326314,,
+measure,hoare,random,3000,200,True,True,299.3761249999984,52.915,49698,10455,2999,26,215185,,
+measure,hoare,nearly-sorted,3000,200,True,True,294.30841699999985,51.691,52040,4400,2999,34,219281,,
+measure,hoare,sorted,3000,200,True,True,297.89712499999865,51.989,51406,4300,2999,33,218769,,
+measure,hoare,reversed,3000,200,True,True,295.4635830000001,50.944,49872,5800,2999,26,215185,,
+measure,hoare,equal,3000,200,True,True,294.04333299999763,49.688,39654,18882,2999,13,208529,,
+measure,hoare,organ-pipe,3000,200,True,True,295.6219170000019,52.497,49214,11195,2999,28,216209,,
+measure,hoare,mcilroy-median3,3000,200,True,True,296.9937089999988,54.051,52251,8233,2999,30,217233,,
+measure,hoare,known-seed,3000,200,True,True,298.45104099999986,54.585,50884,10454,2999,30,217233,,
+measure,hoare,few-unique,3000,200,True,True,292.9447500000002,50.242,43417,15792,2999,19,211601,,
+measure,last,random,3000,200,True,True,288.2154589999999,45.742,38734,16537,2001,26,212909,,
+measure,last,nearly-sorted,3000,200,True,True,933.2297080000025,690.375,415826,6982,2265,247,327521,,
+measure,last,sorted,3000,504,False,,3038.854375,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,last,reversed,3000,504,False,,3040.352166999998,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,last,equal,3000,504,False,,3042.449083000001,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,last,organ-pipe,3000,504,False,,3041.9560830000023,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,last,mcilroy-median3,3000,504,False,,3040.8627090000023,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,last,known-seed,3000,200,True,True,289.3661250000008,46.341,40363,15936,1998,27,213421,,
+measure,last,few-unique,3000,200,True,True,860.9314580000032,617.63,311464,6111,2985,240,323153,,
+measure,median-of-3,random,3000,200,True,True,286.3755410000053,43.729,37903,16870,1726,19,210458,,
+measure,median-of-3,nearly-sorted,3000,200,True,True,364.11395799999724,119.015,123568,9604,1673,93,248938,,
+measure,median-of-3,sorted,3000,200,True,True,278.128959,35.746,32869,3952,1976,12,206818,,
+measure,median-of-3,reversed,3000,200,True,True,311.82537499999796,70.282,58957,34572,1659,26,214098,,
+measure,median-of-3,equal,3000,504,False,,3039.747290999998,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,median-of-3,organ-pipe,3000,504,False,,3040.0898749999997,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,median-of-3,mcilroy-median3,3000,504,False,,3040.2872920000023,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,median-of-3,known-seed,3000,200,True,True,290.94504199999704,44.789,38040,18154,1714,20,210978,,
+measure,median-of-3,few-unique,3000,200,True,True,886.144250000001,643.865,320207,10295,2985,242,334066,,
+measure,fixed-seed,random,3000,200,True,True,292.2136669999986,50.036,38727,18215,1993,24,213984,,
+measure,fixed-seed,nearly-sorted,3000,200,True,True,291.1102500000027,48.684,40915,10202,1992,30,216960,,
+measure,fixed-seed,sorted,3000,200,True,True,287.65220799999724,46.103,40622,2916,2011,27,215472,,
+measure,fixed-seed,reversed,3000,200,True,True,292.3811249999986,48.903,39687,13228,1998,27,215472,,
+measure,fixed-seed,equal,3000,504,False,,3040.150415999996,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,fixed-seed,organ-pipe,3000,200,True,True,290.5019170000003,46.188,37444,15461,1745,25,214480,,
+measure,fixed-seed,mcilroy-median3,3000,200,True,True,294.4112500000031,51.986,39127,19959,1998,24,213984,,
+measure,fixed-seed,known-seed,3000,504,False,,3040.0586249999933,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+measure,fixed-seed,few-unique,3000,200,True,True,868.1704159999981,623.8,311280,9668,2985,240,311004,,
+measure,three-way,random,3000,200,True,True,322.64745899999525,70.664,59453,40303,2001,26,215229,,
+measure,three-way,nearly-sorted,3000,200,True,True,313.43304100000324,72.15,60557,42398,2008,30,217277,,
+measure,three-way,sorted,3000,200,True,True,311.98900000000407,70.124,61941,40636,2010,28,216253,,
+measure,three-way,reversed,3000,200,True,True,318.67179099999987,73.139,63572,42174,2001,28,216253,,
+measure,three-way,equal,3000,200,True,True,247.55987500000032,4.801,5998,1,1,2,202452,,
+measure,three-way,organ-pipe,3000,200,True,True,310.7220830000017,66.409,59658,37306,1500,25,214717,,
+measure,three-way,mcilroy-median3,3000,200,True,True,317.6927499999991,75.07,63762,43735,1989,28,216253,,
+measure,three-way,known-seed,3000,200,True,True,311.3543750000005,68.93,59073,39892,1991,28,216253,,
+measure,three-way,few-unique,3000,200,True,True,259.5500000000044,17.559,18747,9178,15,7,204616,,
+measure,introsort,random,3000,200,True,True,285.9109999999987,43.633,37903,16870,1726,19,211083,,
+measure,introsort,nearly-sorted,3000,200,True,True,344.6915410000031,98.216,91381,22596,423,23,213677,,
+measure,introsort,sorted,3000,200,True,True,281.47249999999957,36.17,32869,3952,1976,12,207443,,
+measure,introsort,reversed,3000,200,True,True,317.44570800000105,71.976,58772,34578,1532,23,214131,,
+measure,introsort,equal,3000,200,True,True,322.4516669999957,80.197,74741,2999,22,23,213649,,
+measure,introsort,organ-pipe,3000,200,True,True,378.04279200000224,135.435,101456,56319,155,23,213649,,
+measure,introsort,mcilroy-median3,3000,200,True,True,361.03212500000126,118.677,124005,30853,22,23,213649,,
+measure,introsort,known-seed,3000,200,True,True,286.9709169999979,44.395,38040,18154,1714,20,211603,,
+measure,introsort,few-unique,3000,200,True,True,325.3578750000017,82.419,72222,10295,274,23,213677,,
+measure,merge,random,3000,200,True,True,284.6472089999992,42.196,30860,,,13,205990,,
+measure,merge,nearly-sorted,3000,200,True,True,280.23675000000026,37.993,25956,,,13,205990,,
+measure,merge,sorted,3000,200,True,True,271.8179160000034,30.189,18076,,,13,227962,,
+measure,merge,reversed,3000,200,True,True,270.609541000006,28.992,16828,,,13,227962,,
+measure,merge,equal,3000,200,True,True,292.8160839999947,30.569,18076,,,13,227962,,
+measure,merge,organ-pipe,3000,200,True,True,291.4141669999992,31.752,18951,,,13,205990,,
+measure,merge,mcilroy-median3,3000,200,True,True,290.2484160000114,39.027,25635,,,13,205990,,
+measure,merge,known-seed,3000,200,True,True,288.0927500000041,42.182,30924,,,13,205990,,
+measure,merge,few-unique,3000,200,True,True,283.8321669999999,41.604,30411,,,13,205990,,
+measure,timsort,random,3000,200,True,True,263.25516600000753,19.692,30716,,,,394472,,
+measure,timsort,nearly-sorted,3000,200,True,True,249.15041699999563,7.314,8286,,,,394472,,
+measure,timsort,sorted,3000,200,True,True,246.45312500000216,4.436,2999,,,,394472,,
+measure,timsort,reversed,3000,200,True,True,246.98029199998928,4.441,2999,,,,394472,,
+measure,timsort,equal,3000,200,True,True,247.23883299999727,4.415,2999,,,,394472,,
+measure,timsort,organ-pipe,3000,200,True,True,248.68979100000388,6.072,5998,,,,394472,,
+measure,timsort,mcilroy-median3,3000,200,True,True,252.88391700000545,10.024,13114,,,,394472,,
+measure,timsort,known-seed,3000,200,True,True,262.4780419999979,19.72,30694,,,,394472,,
+measure,timsort,few-unique,3000,200,True,True,257.721250000003,15.301,22668,,,,394472,,
+measure,heap,random,3000,200,True,True,302.84066700001233,61.141,60171,32050,,,201177,,
+measure,heap,nearly-sorted,3000,200,True,True,308.20183299999826,66.231,62839,34154,,,201177,,
+measure,heap,sorted,3000,200,True,True,307.7291249999945,65.238,62875,34252,,,201177,,
+measure,heap,reversed,3000,200,True,True,297.3742079999937,55.615,57537,29750,,,201177,,
+measure,heap,equal,3000,200,True,True,252.46604100000525,10.743,8994,2999,,,201177,,
+measure,heap,organ-pipe,3000,200,True,True,303.5132499999946,61.277,61093,32333,,,201177,,
+measure,heap,mcilroy-median3,3000,200,True,True,306.9761250000056,59.958,59545,31355,,,201177,,
+measure,heap,known-seed,3000,200,True,True,304.15645800000846,61.246,60182,32048,,,201177,,
+measure,heap,few-unique,3000,200,True,True,300.39845799998943,58.416,57646,30145,,,201177,,
+baseline,randomized,normal-client,100,200,True,,222.8219589999867,0.73,666,0,70,15,27124,,
+baseline,randomized,normal-client,100,200,True,,219.21408400000075,0.701,636,0,66,13,24412,,
+baseline,randomized,normal-client,100,200,True,,221.91041699998948,0.697,615,0,68,11,22580,,
+flood,randomized,equal,3000,504,False,,3047.608957999998,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,randomized,equal,3000,504,False,,3043.5660829999874,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,randomized,equal,3000,504,False,,3042.270833000003,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,randomized,equal,3000,503,False,,21.062915999991105,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,randomized,equal,3000,503,False,,16.458166999996138,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,randomized,equal,3000,504,False,,3042.208459000008,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,randomized,equal,3000,503,False,,16.06604200000561,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,randomized,equal,3000,504,False,,3041.9342090000046,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+during-flood,randomized,normal-client,100,200,True,,234.7627080000052,0.822,793,0,68,16,29428,,
+during-flood,randomized,normal-client,100,200,True,,230.7231660000042,0.709,599,0,70,12,22108,,
+during-flood,randomized,normal-client,100,200,True,,229.99191699999244,0.782,710,0,63,13,26324,,
+during-flood,randomized,normal-client,100,200,True,,230.14175000000137,0.69,582,0,65,13,22852,,
+during-flood,randomized,normal-client,100,200,True,,229.4469170000042,0.692,607,0,66,12,23532,,
+during-flood,randomized,normal-client,100,503,False,,13.804499999992004,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,13.32666700000118,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,13.0376249999955,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,12.904957999992916,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,13.075041999996984,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,200,True,,229.87929100000315,0.759,674,0,70,13,25060,,
+during-flood,randomized,normal-client,100,200,True,,230.24029199999063,0.713,619,0,66,15,25052,,
+during-flood,randomized,normal-client,100,503,False,,14.112208000000237,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,13.27579200000173,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,12.87824999999998,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,12.815833000004773,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,13.03429199998618,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,200,True,,233.7393330000026,0.782,712,0,67,16,27428,,
+during-flood,randomized,normal-client,100,200,True,,229.32720800000084,0.739,658,0,66,13,25676,,
+during-flood,randomized,normal-client,100,200,True,,230.03341700000135,0.717,635,0,63,13,23764,,
+during-flood,randomized,normal-client,100,200,True,,230.0494170000036,0.738,695,0,63,16,27772,,
+during-flood,randomized,normal-client,100,200,True,,231.809166000005,0.648,553,0,66,11,21620,,
+during-flood,randomized,normal-client,100,200,True,,231.22595800001022,0.785,729,0,66,17,29692,,
+during-flood,randomized,normal-client,100,200,True,,231.03433299999665,0.694,626,0,63,14,25108,,
+during-flood,randomized,normal-client,100,503,False,,13.940333999997279,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,12.98779099998626,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,13.040374999988558,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,13.038624999992976,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,13.016292000003205,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,12.395541000003618,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,12.66095799999789,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,12.743041999996763,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,randomized,normal-client,100,503,False,,12.890583000000788,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+baseline,lomuto,normal-client,100,200,True,,248.3111669999971,0.713,706,320,65,14,18344,,
+baseline,lomuto,normal-client,100,200,True,,220.58125000000928,0.631,566,328,66,11,16808,,
+baseline,lomuto,normal-client,100,200,True,,221.8060419999972,0.638,613,296,67,12,17320,,
+flood,lomuto,equal,3000,504,False,,3045.255124999997,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,lomuto,equal,3000,504,False,,3042.619541999997,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,lomuto,equal,3000,504,False,,3042.019499999995,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,lomuto,equal,3000,503,False,,18.029791999992995,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,lomuto,equal,3000,503,False,,16.408666999993216,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,lomuto,equal,3000,504,False,,3041.7333330000106,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,lomuto,equal,3000,503,False,,16.13162499999987,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,lomuto,equal,3000,504,False,,3041.7735420000013,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+during-flood,lomuto,normal-client,100,200,True,,239.02833300000736,0.73,677,302,68,14,18344,,
+during-flood,lomuto,normal-client,100,200,True,,231.48595799999327,0.665,616,294,65,13,17832,,
+during-flood,lomuto,normal-client,100,200,True,,231.0659160000057,0.763,660,388,70,13,17832,,
+during-flood,lomuto,normal-client,100,200,True,,230.26625000001388,0.702,655,284,68,16,19368,,
+during-flood,lomuto,normal-client,100,200,True,,233.04600000000164,0.809,757,372,69,15,18856,,
+during-flood,lomuto,normal-client,100,503,False,,13.939166000000114,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,13.029666999997858,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,11.94683399999974,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.635958000004166,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.737749999999437,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,200,True,,230.96608400000207,0.688,658,296,66,15,18856,,
+during-flood,lomuto,normal-client,100,200,True,,229.51033300000745,0.664,610,298,66,14,18344,,
+during-flood,lomuto,normal-client,100,503,False,,14.021791000004669,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.496208999991154,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.838708000003862,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.761417000007214,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.682249999997453,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,200,True,,230.59150000000272,0.671,604,342,63,12,17320,,
+during-flood,lomuto,normal-client,100,200,True,,230.47795899999812,0.736,637,378,68,13,17832,,
+during-flood,lomuto,normal-client,100,200,True,,230.37183400001027,0.711,645,376,62,13,17832,,
+during-flood,lomuto,normal-client,100,200,True,,231.079292000004,0.688,627,326,66,13,17832,,
+during-flood,lomuto,normal-client,100,200,True,,237.62204100000872,0.659,597,314,64,12,17320,,
+during-flood,lomuto,normal-client,100,200,True,,236.08433299999376,0.691,626,324,66,15,18856,,
+during-flood,lomuto,normal-client,100,200,True,,230.96083299999748,0.701,626,340,64,12,17320,,
+during-flood,lomuto,normal-client,100,503,False,,13.814999999993915,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,13.125542000011592,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.81183300000066,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,13.062042000001384,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.760749999998211,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.65879199999631,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.69154199999889,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.636749999998642,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,lomuto,normal-client,100,503,False,,12.818666000001144,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+baseline,hoare,normal-client,100,200,True,,252.18929199999707,0.841,956,236,99,13,18220,,
+baseline,hoare,normal-client,100,200,True,,219.39004200000056,0.863,991,236,99,15,19244,,
+baseline,hoare,normal-client,100,200,True,,219.02500000000202,0.9,1062,232,99,14,18732,,
+flood,hoare,known-seed,3000,200,True,,313.6422920000115,55.776,52360,10328,2999,28,216209,,
+flood,hoare,known-seed,3000,200,True,,317.6942499999882,52.589,48625,10548,2999,26,215185,,
+flood,hoare,known-seed,3000,200,True,,312.96858299999997,61.17,58270,10166,2999,29,216721,,
+flood,hoare,known-seed,3000,200,True,,306.57341700000984,55.715,50731,10384,2999,30,217233,,
+flood,hoare,known-seed,3000,200,True,,306.6421250000104,54.505,49324,10398,2999,30,217233,,
+flood,hoare,known-seed,3000,200,True,,315.94337500000336,58.178,54182,10322,2999,28,216209,,
+flood,hoare,known-seed,3000,200,True,,319.4367500000084,58.656,52442,10364,2999,27,215697,,
+flood,hoare,known-seed,3000,200,True,,311.10979200001054,58.577,54594,10248,2999,29,216721,,
+flood,hoare,known-seed,3000,503,False,,18.56783299999165,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,hoare,known-seed,3000,200,True,,307.7256660000103,57.517,54735,10270,2999,31,217745,,
+flood,hoare,known-seed,3000,200,True,,305.6564580000014,53.339,49250,10466,2999,27,215697,,
+flood,hoare,known-seed,3000,200,True,,308.050417000004,55.684,53532,10272,2999,28,216209,,
+flood,hoare,known-seed,3000,200,True,,310.25675000000774,55.94,53885,10344,2999,28,216209,,
+flood,hoare,known-seed,3000,200,True,,308.4097079999992,52.162,48759,10524,2999,27,215697,,
+flood,hoare,known-seed,3000,200,True,,323.48320799999897,55.121,51947,10470,2999,31,217745,,
+flood,hoare,known-seed,3000,200,True,,337.0567919999985,58.667,55218,10302,2999,28,216209,,
+during-flood,hoare,normal-client,100,200,True,,241.47454200000595,0.878,964,238,99,12,17708,,
+during-flood,hoare,normal-client,100,200,True,,237.29637499999967,0.876,990,228,99,13,18220,,
+during-flood,hoare,normal-client,100,200,True,,255.0004170000051,0.869,947,214,99,13,18220,,
+during-flood,hoare,normal-client,100,200,True,,228.14916599999435,0.894,992,220,99,13,18220,,
+during-flood,hoare,normal-client,100,200,True,,238.12062500000764,0.877,1010,226,99,15,19244,,
+during-flood,hoare,normal-client,100,200,True,,259.14000000000215,0.889,996,226,99,14,18732,,
+during-flood,hoare,normal-client,100,200,True,,230.34991699999807,0.881,989,234,99,14,18732,,
+during-flood,hoare,normal-client,100,200,True,,239.9697500000002,0.86,968,236,99,16,19756,,
+during-flood,hoare,normal-client,100,200,True,,258.1790410000053,0.935,1065,228,99,18,20780,,
+during-flood,hoare,normal-client,100,200,True,,230.9533330000022,0.977,1143,222,99,18,20780,,
+during-flood,hoare,normal-client,100,200,True,,244.55641599999467,0.864,985,234,99,14,18732,,
+during-flood,hoare,normal-client,100,200,True,,257.3050419999987,0.917,980,242,99,14,18732,,
+during-flood,hoare,normal-client,100,200,True,,237.14254200000084,0.888,986,218,99,14,18732,,
+during-flood,hoare,normal-client,100,200,True,,249.46095900000387,0.882,1017,230,99,13,18220,,
+during-flood,hoare,normal-client,100,200,True,,257.3230419999959,0.905,980,246,99,14,18732,,
+during-flood,hoare,normal-client,100,200,True,,230.63454100000058,0.914,1063,232,99,16,19756,,
+during-flood,hoare,normal-client,100,200,True,,251.62566599999536,0.845,944,232,99,13,18220,,
+during-flood,hoare,normal-client,100,200,True,,259.1159579999953,0.902,1020,224,99,15,19244,,
+during-flood,hoare,normal-client,100,200,True,,233.6423329999917,0.874,996,234,99,15,19244,,
+during-flood,hoare,normal-client,100,200,True,,249.9958749999962,0.868,993,230,99,15,19244,,
+during-flood,hoare,normal-client,100,200,True,,256.2779579999983,1.006,1180,238,99,17,20268,,
+during-flood,hoare,normal-client,100,200,True,,230.29545900000414,0.87,981,232,99,13,18220,,
+during-flood,hoare,normal-client,100,200,True,,252.45925000000113,0.864,971,232,99,14,18732,,
+baseline,last,normal-client,100,200,True,,249.55074999999738,0.604,714,262,67,15,17472,,
+baseline,last,normal-client,100,200,True,,221.3265419999999,0.602,714,262,67,15,17472,,
+baseline,last,normal-client,100,200,True,,221.02662500000747,0.596,714,262,67,15,17472,,
+flood,last,equal,3000,504,False,,3046.659040999998,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,last,equal,3000,504,False,,3042.290374999993,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,last,equal,3000,504,False,,3041.2914169999967,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,last,equal,3000,503,False,,21.20191699999907,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,last,equal,3000,503,False,,15.48066700000561,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,last,equal,3000,504,False,,3041.4689999999923,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,last,equal,3000,503,False,,16.284917000007226,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,last,equal,3000,504,False,,3042.2558749999953,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+during-flood,last,normal-client,100,200,True,,236.13137499999937,0.624,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,230.1645830000041,0.627,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,231.39429100000086,0.616,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,230.93720800000028,0.617,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,229.7807500000033,0.616,714,262,67,15,17472,,
+during-flood,last,normal-client,100,503,False,,14.184749999998303,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,13.027207999996904,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.920209000000682,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.766791999993643,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.670374999999012,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,200,True,,231.13112500000454,0.617,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,229.16454200000658,0.624,714,262,67,15,17472,,
+during-flood,last,normal-client,100,503,False,,14.07683399999371,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,13.256542000007698,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.758082999994258,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.227582999997821,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.70470800000112,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,200,True,,229.78570799999432,0.62,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,229.52783400000953,0.631,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,231.81749999999113,0.621,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,229.7351250000048,0.619,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,229.9345419999952,0.6,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,238.60170800000446,0.616,714,262,67,15,17472,,
+during-flood,last,normal-client,100,200,True,,231.29358399999944,0.629,714,262,67,15,17472,,
+during-flood,last,normal-client,100,503,False,,14.15079199999525,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.963749999997276,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,13.22916700000576,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.71324999999024,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.705916000001594,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.602250000000481,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.67704099998923,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.637999999995486,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,last,normal-client,100,503,False,,12.879624999996508,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+baseline,median-of-3,normal-client,100,200,True,,245.51624999999433,0.607,684,322,58,10,15888,,
+baseline,median-of-3,normal-client,100,200,True,,220.05575000000022,0.598,684,322,58,10,15888,,
+baseline,median-of-3,normal-client,100,200,True,,221.5651669999943,0.602,684,322,58,10,15888,,
+flood,median-of-3,mcilroy-median3,3000,504,False,,3047.180540999989,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,median-of-3,mcilroy-median3,3000,504,False,,3043.0264589999892,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,median-of-3,mcilroy-median3,3000,504,False,,3041.6529999999966,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,median-of-3,mcilroy-median3,3000,503,False,,18.298709000006852,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,median-of-3,mcilroy-median3,3000,503,False,,16.63158300000589,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,median-of-3,mcilroy-median3,3000,504,False,,3042.0795,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,median-of-3,mcilroy-median3,3000,503,False,,16.10020799999745,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,median-of-3,mcilroy-median3,3000,504,False,,3041.969416000015,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+during-flood,median-of-3,normal-client,100,200,True,,245.06054100000085,0.619,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,229.51616699999988,0.628,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,233.17112499999837,0.625,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,230.05754099999365,0.62,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,234.9464999999924,0.628,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,503,False,,13.864374999997153,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,13.036542000008922,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,12.502582999999845,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,12.839291000005915,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,11.947083000009684,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,200,True,,262.34570900000165,0.628,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,231.32316699999933,0.616,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,503,False,,13.886749999997505,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,13.203292000000033,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,12.86420899999996,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,13.041583000003243,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,13.170083000005661,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,200,True,,234.10750000000746,0.621,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,230.27841600000443,0.62,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,232.58070900000405,0.627,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,230.30283399999973,0.637,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,231.56383399999925,0.619,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,230.5254169999955,0.62,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,200,True,,230.39070900000524,0.615,684,322,58,10,15888,,
+during-flood,median-of-3,normal-client,100,503,False,,13.88720900001772,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,13.273709000003464,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,12.710457999986602,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,13.032458999987284,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,13.129749999990281,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,12.70024999999464,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,12.103875000008202,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,12.642291999981126,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,median-of-3,normal-client,100,503,False,,12.989750000002687,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+baseline,fixed-seed,normal-client,100,200,True,,251.596625000019,0.773,719,408,65,14,20248,,
+baseline,fixed-seed,normal-client,100,200,True,,221.47945799997615,0.771,719,408,65,14,20248,,
+baseline,fixed-seed,normal-client,100,200,True,,220.68920799998182,0.779,719,408,65,14,20248,,
+flood,fixed-seed,equal,3000,504,False,,3045.588500000008,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,fixed-seed,equal,3000,504,False,,3042.45854200002,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,fixed-seed,equal,3000,504,False,,3041.8012909999843,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,fixed-seed,equal,3000,503,False,,18.273415999999543,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,fixed-seed,equal,3000,503,False,,16.370166000001518,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,fixed-seed,equal,3000,504,False,,3041.5591670000026,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+flood,fixed-seed,equal,3000,503,False,,16.45566700000245,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,fixed-seed,equal,3000,504,False,,3042.6621249999926,,,,,,,SortTimeout,Sortiranje je prekoracilo limit od 3.0 s.
+during-flood,fixed-seed,normal-client,100,200,True,,240.01649999999586,0.808,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,231.89725000000294,0.798,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,231.80799999997248,0.802,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,231.2335839999946,0.795,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,231.1985839999977,0.818,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,503,False,,14.095666000002893,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,13.139499999994086,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.8423329999805,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.748375000001033,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.65449999999646,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,200,True,,233.3933330000093,0.799,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,229.05504199999882,0.801,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,503,False,,13.662374999995563,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,13.190167000004749,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.715292000024192,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.640957999991542,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.679417000015292,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,200,True,,229.80895800000667,0.798,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,230.4806669999948,0.798,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,230.89283300001284,0.804,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,229.29670900001042,0.797,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,231.29570899999408,0.806,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,231.66041600001108,0.819,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,200,True,,231.47970799999484,0.803,719,408,65,14,20248,,
+during-flood,fixed-seed,normal-client,100,503,False,,13.931708000001208,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,13.249042000012423,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.27987499999017,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.666417000019692,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.78449999998088,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.786374999990358,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.616833999999244,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,12.807707999996865,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,fixed-seed,normal-client,100,503,False,,13.441083000003573,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+baseline,three-way,normal-client,100,200,True,,253.38974999999664,0.999,985,708,65,13,18248,,
+baseline,three-way,normal-client,100,200,True,,220.32608300000334,0.955,938,674,66,15,19272,,
+baseline,three-way,normal-client,100,200,True,,221.95174999998812,0.909,925,634,63,12,17736,,
+flood,three-way,mcilroy-median3,3000,200,True,,326.26204099997835,69.923,58940,40125,1992,26,215229,,
+flood,three-way,mcilroy-median3,3000,200,True,,342.3341250000078,74.095,65035,41863,2001,25,214717,,
+flood,three-way,mcilroy-median3,3000,200,True,,322.70712499999377,68.406,58943,39095,1984,26,215229,,
+flood,three-way,mcilroy-median3,3000,200,True,,324.4299589999855,69.666,56955,40123,2001,27,215741,,
+flood,three-way,mcilroy-median3,3000,200,True,,315.4089580000061,64.364,54480,37015,2010,26,215229,,
+flood,three-way,mcilroy-median3,3000,200,True,,324.02862499998264,72.62,60408,41345,1991,29,216765,,
+flood,three-way,mcilroy-median3,3000,200,True,,325.7881659999953,74.868,65135,42917,1984,26,215229,,
+flood,three-way,mcilroy-median3,3000,200,True,,331.1038749999966,81.314,70731,46007,1988,31,217789,,
+flood,three-way,mcilroy-median3,3000,503,False,,18.341708999997763,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,three-way,mcilroy-median3,3000,200,True,,320.98270900002035,70.652,61096,40339,1999,27,215741,,
+flood,three-way,mcilroy-median3,3000,200,True,,317.2067499999969,65.648,55852,37309,1990,23,213693,,
+flood,three-way,mcilroy-median3,3000,200,True,,315.8714999999859,65.48,55756,37761,2017,24,214205,,
+flood,three-way,mcilroy-median3,3000,200,True,,317.60233399998583,68.329,60065,39149,2023,27,215741,,
+flood,three-way,mcilroy-median3,3000,200,True,,321.0006250000106,68.597,57248,39907,2003,25,214717,,
+flood,three-way,mcilroy-median3,3000,200,True,,319.3879590000108,64.263,54807,37057,1983,23,213693,,
+flood,three-way,mcilroy-median3,3000,200,True,,325.99695900000825,73.507,63251,42485,1988,28,216253,,
+during-flood,three-way,normal-client,100,200,True,,240.0172909999867,0.972,884,672,69,12,17736,,
+during-flood,three-way,normal-client,100,200,True,,235.8880840000097,0.93,921,666,65,12,17736,,
+during-flood,three-way,normal-client,100,200,True,,258.2075839999902,0.956,942,614,66,13,18248,,
+during-flood,three-way,normal-client,100,200,True,,243.2278750000023,0.953,918,626,68,14,18760,,
+during-flood,three-way,normal-client,100,200,True,,236.08970899999804,0.928,894,584,67,11,17224,,
+during-flood,three-way,normal-client,100,200,True,,255.694042000016,1.019,998,682,63,14,18760,,
+during-flood,three-way,normal-client,100,200,True,,235.7129589999829,0.921,873,590,69,11,17224,,
+during-flood,three-way,normal-client,100,200,True,,235.47445799999878,0.938,917,628,69,13,18248,,
+during-flood,three-way,normal-client,100,200,True,,251.97224999999435,1.01,959,658,66,13,18248,,
+during-flood,three-way,normal-client,100,200,True,,235.78849999998397,1.044,1063,688,65,13,18248,,
+during-flood,three-way,normal-client,100,200,True,,237.11229200000616,1.012,1029,694,68,13,18248,,
+during-flood,three-way,normal-client,100,200,True,,238.77899999999386,0.956,932,612,70,13,18248,,
+during-flood,three-way,normal-client,100,200,True,,231.2547909999978,0.915,879,598,64,12,17736,,
+during-flood,three-way,normal-client,100,200,True,,226.89412500000117,1.009,1000,708,66,14,18760,,
+during-flood,three-way,normal-client,100,200,True,,262.0725409999807,0.973,935,630,68,12,17736,,
+during-flood,three-way,normal-client,100,200,True,,232.91270900000427,1.121,1133,750,68,15,19272,,
+during-flood,three-way,normal-client,100,200,True,,232.59149999998385,0.903,914,600,65,11,17224,,
+during-flood,three-way,normal-client,100,200,True,,259.54887500000723,1.181,1193,748,68,16,19784,,
+during-flood,three-way,normal-client,100,200,True,,232.80420800000456,0.992,986,640,66,13,18248,,
+during-flood,three-way,normal-client,100,200,True,,232.7391670000054,1.089,1112,758,68,15,19272,,
+during-flood,three-way,normal-client,100,200,True,,258.0667080000012,0.992,965,660,64,14,18760,,
+during-flood,three-way,normal-client,100,200,True,,232.3404999999923,0.983,942,680,65,12,17736,,
+during-flood,three-way,normal-client,100,200,True,,235.07966700000793,0.953,962,618,71,15,19272,,
+baseline,introsort,normal-client,100,200,True,,254.34970899999598,0.609,684,322,58,10,16376,,
+baseline,introsort,normal-client,100,200,True,,220.3908330000104,0.606,684,322,58,10,16376,,
+baseline,introsort,normal-client,100,200,True,,225.4592920000107,0.613,684,322,58,10,16376,,
+flood,introsort,organ-pipe,3000,200,True,,388.7167920000252,134.446,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,406.54749999998785,133.124,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,389.11024999998745,137.204,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,393.5537080000131,140.137,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,396.6003330000092,138.779,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,411.6377089999901,140.213,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,400.41983300000084,136.428,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,382.1981669999843,132.679,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,503,False,,23.957792000004474,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,introsort,organ-pipe,3000,200,True,,388.94987500000866,136.526,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,384.2325829999993,135.686,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,394.63254200001074,135.905,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,396.65616599998543,134.991,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,405.34358300001827,132.221,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,400.725207999983,137.49,101456,56319,155,23,213649,,
+flood,introsort,organ-pipe,3000,200,True,,389.1364590000137,138.419,101456,56319,155,23,213649,,
+during-flood,introsort,normal-client,100,200,True,,235.90329200001747,0.626,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,225.53137500000275,0.61,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,253.68616700001212,0.629,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,234.8677079999959,0.641,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,225.73437500000182,0.612,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,251.26591599999415,0.639,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,231.6037079999944,0.637,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,227.4517909999929,0.631,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,258.2545000000209,0.627,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,249.2000409999946,0.661,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,231.0657079999885,0.613,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,249.9682499999949,0.607,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,231.97791700002313,0.645,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,231.67770900002438,0.637,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,244.21683299999586,0.62,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,257.68912500001306,0.622,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,231.72700000000646,0.65,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,228.51062500001262,0.604,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,253.01570899998183,0.63,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,236.59645799997975,0.63,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,221.43545800000197,0.617,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,249.89537499999415,0.628,684,322,58,10,16376,,
+during-flood,introsort,normal-client,100,200,True,,233.14604199998712,0.631,684,322,58,10,16376,,
+baseline,merge,normal-client,100,200,True,,244.63779099997396,0.632,543,,,8,13724,,
+baseline,merge,normal-client,100,200,True,,222.47429199998692,0.627,543,,,8,13724,,
+baseline,merge,normal-client,100,200,True,,222.41275000001792,0.633,543,,,8,13724,,
+flood,merge,random,3000,200,True,,299.95191699998713,43.101,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,306.43858399997725,43.398,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,296.4087910000046,43.533,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,292.7020829999947,43.529,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,311.06666700000574,43.573,30860,,,13,205990,,
+flood,merge,random,3000,503,False,,17.685000000000173,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,merge,random,3000,200,True,,306.1021670000059,44.246,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,302.4247919999823,42.19,30860,,,13,205990,,
+flood,merge,random,3000,503,False,,18.43716600001244,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,merge,random,3000,200,True,,293.3601249999924,42.299,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,294.8668329999862,42.18,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,297.5547919999997,42.059,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,312.5167910000073,43.083,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,360.6580000000008,43.252,30860,,,13,205990,,
+flood,merge,random,3000,200,True,,303.1988330000104,43.736,30860,,,13,205990,,
+flood,merge,random,3000,503,False,,17.546916999975792,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,merge,random,3000,200,True,,288.75408400000424,42.654,30860,,,13,205990,,
+during-flood,merge,normal-client,100,200,True,,239.72125000000233,0.642,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,238.6234159999958,0.621,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,255.66070899998294,0.643,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,230.9335420000025,0.647,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,242.7227910000056,0.63,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,255.79570899998316,0.645,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,241.4780419999829,0.645,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,250.196791999997,0.62,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,255.9061660000168,0.638,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,229.75908399999412,0.672,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,252.35608300002355,0.623,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,257.9205419999937,0.646,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,228.89200000000187,0.618,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,272.381208000013,0.694,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,269.5854170000018,0.661,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,264.8447920000194,0.63,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,286.89970799999287,0.691,543,,,8,13724,,
+during-flood,merge,normal-client,100,503,False,,14.937792000011996,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,merge,normal-client,100,200,True,,230.071291999991,0.627,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,257.72291599997743,0.628,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,262.2659580000004,0.627,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,234.31079200000227,0.644,543,,,8,13724,,
+during-flood,merge,normal-client,100,200,True,,256.79524999998193,0.643,543,,,8,13724,,
+baseline,timsort,normal-client,100,200,True,,255.41470899997876,0.361,536,,,,17412,,
+baseline,timsort,normal-client,100,200,True,,238.21208399999705,0.372,536,,,,17412,,
+baseline,timsort,normal-client,100,200,True,,228.25162500001284,0.361,536,,,,17412,,
+flood,timsort,known-seed,3000,200,True,,279.42229100000304,20.232,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,280.0715409999839,20.691,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,288.4870409999962,20.735,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,269.9257920000093,20.305,30694,,,,394472,,
+flood,timsort,known-seed,3000,503,False,,17.592290999999705,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,timsort,known-seed,3000,200,True,,276.72591699999316,19.938,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,274.19816699998023,19.581,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,267.1090829999798,20.289,30694,,,,394472,,
+flood,timsort,known-seed,3000,503,False,,17.53791599998067,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,timsort,known-seed,3000,503,False,,19.504874999995536,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,timsort,known-seed,3000,200,True,,268.67383300000824,19.477,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,299.8302500000136,20.563,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,300.1810419999913,21.1,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,292.0865000000106,20.405,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,273.06912499997793,20.076,30694,,,,394472,,
+flood,timsort,known-seed,3000,503,False,,17.48341600000458,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,timsort,known-seed,3000,200,True,,269.7119169999951,20.231,30694,,,,394472,,
+flood,timsort,known-seed,3000,200,True,,290.6951660000061,20.423,30694,,,,394472,,
+during-flood,timsort,normal-client,100,200,True,,242.12512500000116,0.379,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,241.99100000001295,0.367,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,257.0363749999842,0.389,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,229.5725000000175,0.363,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,262.02850000001376,0.378,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,276.06987499999036,0.376,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,235.14395799998056,0.367,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,251.53129199998148,0.361,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,251.03191700000593,0.396,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,224.15016700000479,0.366,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,251.70158399998854,0.364,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,233.08791700000597,0.367,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,243.92129099999238,0.361,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,250.0121249999836,0.357,536,,,,17412,,
+during-flood,timsort,normal-client,100,503,False,,15.101291999997102,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,timsort,normal-client,100,200,True,,220.73670799997558,0.358,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,253.60895800000094,0.369,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,259.14833299998463,0.369,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,237.2612500000173,0.359,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,253.49950000000376,0.377,536,,,,17412,,
+during-flood,timsort,normal-client,100,503,False,,14.406541999989031,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+during-flood,timsort,normal-client,100,200,True,,222.02512500001603,0.364,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,248.63041599999747,0.356,536,,,,17412,,
+during-flood,timsort,normal-client,100,200,True,,247.7943749999838,0.372,536,,,,17412,,
+baseline,heap,normal-client,100,200,True,,252.65387500002134,0.794,1043,586,,,11632,,
+baseline,heap,normal-client,100,200,True,,219.4688749999898,0.797,1043,586,,,11632,,
+baseline,heap,normal-client,100,200,True,,219.22633300002303,0.794,1043,586,,,11632,,
+flood,heap,nearly-sorted,3000,200,True,,321.5653750000058,66.073,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,335.65949999999134,66.755,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,319.6745840000119,65.588,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,317.0576249999897,65.897,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,318.5940829999936,67.218,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,318.5074999999813,66.18,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,318.25541700001736,67.2,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,316.542792000007,66.992,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,503,False,,19.506750000005013,,,,,,,ServerBusy,Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.
+flood,heap,nearly-sorted,3000,200,True,,318.4297919999892,65.524,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,316.84004100000607,65.576,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,315.0697089999994,65.561,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,314.3954170000143,65.204,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,315.15287499999545,65.142,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,316.40533300000584,65.589,62839,34154,,,201177,,
+flood,heap,nearly-sorted,3000,200,True,,315.8193330000074,65.497,62839,34154,,,201177,,
+during-flood,heap,normal-client,100,200,True,,239.20158299998207,0.812,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,234.6431659999837,0.797,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,263.6381670000105,0.835,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,234.8330419999911,0.818,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,233.7064999999825,0.794,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,259.1168749999895,0.818,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,229.72408399999722,0.809,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,236.58141600000704,0.791,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,247.42595799997957,0.826,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,227.14908300000047,0.816,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,235.50362500000688,0.797,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,252.07712499999957,0.82,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,227.62891699997567,0.822,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,236.04662500000018,0.798,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,258.62354100001994,0.815,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,230.05358300000012,0.823,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,237.6864580000131,0.795,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,257.842624999995,0.822,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,230.29308400001014,0.817,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,239.06479200002195,0.805,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,256.0679999999991,0.817,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,229.52133299997968,0.815,1043,586,,,11632,,
+during-flood,heap,normal-client,100,200,True,,241.62191700000335,0.79,1043,586,,,11632,,
+limits,introsort,too-large,5000,413,False,,5.114250000019638,,,,,,,ArrayTooLarge,Niz smije imati najvise 3000 elemenata.
+limits,introsort,invalid-json,0,400,False,,2.3276250000208165,,,,,,,InvalidJSON,Neispravan JSON: Expecting value: line 1 column 7 (char 6)
+limits,introsort,not-integers,3,422,False,,2.304125000023305,,,,,,,ValidationError,Svi elementi moraju biti cijeli brojevi (bez bool vrijednosti).
+limits,introsort,not-a-list,0,422,False,,2.1471670000039467,,,,,,,ValidationError,Body mora biti JSON niz cijelih brojeva.

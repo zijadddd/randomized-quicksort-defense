@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import asyncio
 import json
 import multiprocessing as mp
@@ -23,6 +25,7 @@ from algorithms import (
   merge_sort,
   heap_sort,
 )
+from records import COLLATIONS, KLJUC, unwrap, wrap
 
 app = FastAPI()
 
@@ -32,6 +35,9 @@ MAX_ITEMS = 3000
 MAX_CONCURRENT_SORTS = 2
 SORT_TIMEOUT_SECONDS = 3.0
 MAX_WORKER_MEMORY_BYTES = 512 * 1024 * 1024 
+# Objekti su veci od brojeva (3000 objekata ~ 150–250 KB), pa imaju vlastiti limit.
+MAX_OBJECT_BODY_BYTES = 1024 * 1024
+MAX_KEY_LENGTH = 100
 
 # Limit je po jednom Uvicorn worker procesu.
 _slots = asyncio.Semaphore(MAX_CONCURRENT_SORTS)
@@ -76,18 +82,22 @@ def _fail(status: int, exception_type: str, message: str):
   })
 
 
-async def _read_array(request: Request) -> list[int]:
+async def _read_json(request: Request, max_bytes: int):
   # Streaming ogranicenje: odbacuje i zahtjeve bez Content-Length headera.
   raw = bytearray()
   async for chunk in request.stream():
-    if len(raw) + len(chunk) > MAX_BODY_BYTES:
-      _fail(413, "PayloadTooLarge", f"JSON body smije imati najvise {MAX_BODY_BYTES} bajtova.")
+    if len(raw) + len(chunk) > max_bytes:
+      _fail(413, "PayloadTooLarge", f"JSON body smije imati najvise {max_bytes} bajtova.")
     raw.extend(chunk)
 
   try:
-    data = json.loads(raw)
+    return json.loads(raw)
   except (UnicodeDecodeError, json.JSONDecodeError) as exc:
     _fail(400, "InvalidJSON", f"Neispravan JSON: {exc}")
+
+
+async def _read_array(request: Request) -> list[int]:
+  data = await _read_json(request, MAX_BODY_BYTES)
 
   if not isinstance(data, list):
     _fail(422, "ValidationError", "Body mora biti JSON niz cijelih brojeva.")
@@ -99,6 +109,41 @@ async def _read_array(request: Request) -> list[int]:
   return data
 
 
+def _valid_key(value) -> bool:
+  # Kljuc je tekst (do MAX_KEY_LENGTH znakova) ili cijeli broj (bez bool).
+  if type(value) is int:
+    return True
+  return isinstance(value, str) and len(value) <= MAX_KEY_LENGTH
+
+
+async def _read_objects(request: Request, key: str) -> tuple[list, str | None]:
+  """Cita niz objekata (JSON objekti s poljem `key`) ili niz tekstova.
+
+  Vraca (niz, ime polja); za niz tekstova ime polja je None.
+  """
+  data = await _read_json(request, MAX_OBJECT_BODY_BYTES)
+  if not isinstance(data, list):
+    _fail(422, "ValidationError", "Body mora biti JSON niz objekata ili tekstova.")
+  if len(data) > MAX_ITEMS:
+    _fail(413, "ArrayTooLarge", f"Niz smije imati najvise {MAX_ITEMS} elemenata.")
+  if all(isinstance(x, str) for x in data):
+    if any(len(x) > MAX_KEY_LENGTH for x in data):
+      _fail(422, "ValidationError", f"Tekst smije imati najvise {MAX_KEY_LENGTH} znakova.")
+    return data, None
+  if not all(isinstance(x, dict) for x in data):
+    _fail(422, "ValidationError", "Svi elementi moraju biti JSON objekti (ili svi tekstovi).")
+  if any(key not in x for x in data):
+    _fail(422, "ValidationError", f"Svaki objekat mora imati polje '{key}'.")
+  values = [x[key] for x in data]
+  if not all(_valid_key(v) for v in values):
+    _fail(422, "ValidationError",
+          f"Polje '{key}' mora biti tekst (najvise {MAX_KEY_LENGTH} znakova) ili cijeli broj.")
+  # Tekst i broj se ne mogu porediti, pa mijesanje nije dozvoljeno.
+  if len({type(v) for v in values}) > 1:
+    _fail(422, "ValidationError", f"Polje '{key}' mora biti istog tipa u svim objektima.")
+  return data, key
+
+
 def _limit_worker_memory():
   # resource nije dostupna na Windowsu. RLIMIT_AS ogranicava virtualnu memoriju.
   try:
@@ -108,19 +153,28 @@ def _limit_worker_memory():
     pass
 
 
-def _sort_worker(connection: Connection, key: str, array: list[int]):
+def _sort_worker(connection: Connection, key: str, array: list,
+                 objects: dict | None = None):
+  # objects = None za niz brojeva; inace {"field": ime polja ili None, "collation": ...}.
   try:
     _limit_worker_memory()
     _, algorithm = ALGORITHMS[key]
     metrics = SortMetrics()
+    if objects is not None:
+      # Kljuc za poredjenje se racuna jednom po objektu (ulazi u izmjereno vrijeme ispod).
+      array_in = array
 
     tracemalloc.start()
     start = time.perf_counter()
     try:
+      if objects is not None:
+        array = wrap(array_in, objects["field"], objects["collation"])
       if key == "randomized":
         result = algorithm(array, metrics)
       else:
         result = algorithm(array, 0, len(array) - 1, metrics)
+      if objects is not None:
+        result = unwrap(result)
       elapsed_ms = (time.perf_counter() - start) * 1000
       _, peak_bytes = tracemalloc.get_traced_memory()
     finally:
@@ -150,9 +204,9 @@ def _sort_worker(connection: Connection, key: str, array: list[int]):
     connection.close()
 
 
-def _run_in_process(key: str, array: list[int]) -> dict:
+def _run_in_process(key: str, array: list, objects: dict | None = None) -> dict:
   parent, child = _ctx.Pipe(duplex=False)
-  process = _ctx.Process(target=_sort_worker, args=(child, key, array), daemon=True)
+  process = _ctx.Process(target=_sort_worker, args=(child, key, array, objects), daemon=True)
   try:
     process.start()
     child.close()
@@ -184,8 +238,12 @@ def _run_in_process(key: str, array: list[int]) -> dict:
       process.close()
 
 
-async def _sort(request: Request, key: str):
-  array = await _read_array(request)
+async def _sort(request: Request, key: str, objects: dict | None = None):
+  if objects is None:
+    array = await _read_array(request)
+  else:
+    array, field = await _read_objects(request, objects["field"])
+    objects = {**objects, "field": field}
   # Brzo vrati 503 kad su sva mjesta zauzeta, umjesto cekanja u redu.
   try:
     await asyncio.wait_for(_slots.acquire(), timeout=0.01)
@@ -193,13 +251,17 @@ async def _sort(request: Request, key: str):
     _fail(503, "ServerBusy", "Server trenutno izvrsava maksimalan broj sortiranja. Pokusajte ponovo.")
 
   try:
-    payload = await asyncio.to_thread(_run_in_process, key, array)
-    return {
+    payload = await asyncio.to_thread(_run_in_process, key, array, objects)
+    response = {
       "algorithm": ALGORITHMS[key][0],
       "input_size": len(array),
-      "result": payload["result"],
-      "metrics": payload["metrics"],
     }
+    if objects is not None:
+      response["sort_key"] = objects["field"]
+      response["collation"] = objects["collation"]
+    response["result"] = payload["result"]
+    response["metrics"] = payload["metrics"]
+    return response
   finally:
     _slots.release()
 
@@ -257,3 +319,19 @@ async def sort_with_merge_sort(request: Request):
 @app.post("/sort/reference/heap")
 async def sort_with_heap_sort(request: Request):
   return await _sort(request, "heap")
+
+
+# ---------------------------------------------------------------- nizovi objekata
+# POST /sort/objects/{algoritam}?key=naziv&collation=bs
+# Body: niz JSON objekata koji imaju polje `key` (tekst ili cijeli broj), ili niz tekstova.
+# algoritam: randomized, lomuto, hoare, last, median, fixed-seed, three-way, introsort,
+#            timsort, merge, heap
+
+@app.post("/sort/objects/{algorithm}")
+async def sort_objects(algorithm: str, request: Request, key: str = KLJUC,
+                       collation: str = "unicode"):
+  if algorithm not in ALGORITHMS:
+    _fail(404, "UnknownAlgorithm", f"Nepoznat algoritam '{algorithm}'. Dostupni: {', '.join(ALGORITHMS)}.")
+  if collation not in COLLATIONS:
+    _fail(422, "ValidationError", f"collation mora biti jedno od: {', '.join(COLLATIONS)}.")
+  return await _sort(request, algorithm, {"field": key, "collation": collation})
